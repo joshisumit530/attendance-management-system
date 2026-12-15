@@ -1,0 +1,4 @@
+one:
+  name: Test Admin
+  email: admin@example.com
+  password_digest: <%= BCrypt::Password.create("admin123", cost: 4) %>

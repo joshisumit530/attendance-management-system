@@ -1,0 +1,37 @@
+<%= form_with model: user do |f| %>
+  <%= render "shared/errors", record: user %>
+
+  <div class="field">
+    <%= f.label :user_code, "User ID (unique)" %>
+    <%= f.text_field :user_code, placeholder: "e.g. U101" %>
+  </div>
+  <div class="field">
+    <%= f.label :name, "User Name" %>
+    <%= f.text_field :name %>
+  </div>
+  <div class="field">
+    <%= f.label :email, "Email Address" %>
+    <%= f.email_field :email %>
+  </div>
+  <div class="field">
+    <%= f.label :phone, "Phone Number" %>
+    <%= f.telephone_field :phone %>
+  </div>
+  <div class="field">
+    <%= f.label :role %>
+    <%= f.select :role, User::ROLES, prompt: "-- Select Role --" %>
+  </div>
+  <div class="field">
+    <%= f.label :password, user.new_record? ? "Password" : "New Password (leave blank to keep current)" %>
+    <%= f.password_field :password, autocomplete: "new-password" %>
+  </div>
+  <div class="field">
+    <%= f.label :password_confirmation, "Confirm Password" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit user.new_record? ? "Add User" : "Update User", class: "btn btn-green" %>
+    <%= link_to "Cancel", users_path, class: "btn btn-light" %>
+  </div>
+<% end %>

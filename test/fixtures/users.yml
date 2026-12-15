@@ -1,0 +1,14 @@
+one:
+  user_code: U101
+  name: Ravi Sharma
+  email: ravi@example.com
+  phone: "9876543210"
+  role: Student
+  password_digest: <%= BCrypt::Password.create("password123", cost: 4) %>
+
+two:
+  user_code: U102
+  name: Priya Mehta
+  email: priya@example.com
+  role: Student
+  password_digest: <%= BCrypt::Password.create("password123", cost: 4) %>

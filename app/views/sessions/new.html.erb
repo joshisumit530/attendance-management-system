@@ -1,0 +1,21 @@
+<% content_for :title, "Login | Attendance Management System" %>
+
+<div class="card card-narrow card-green">
+  <h1 class="center">Login</h1>
+
+  <%= form_with url: login_path, method: :post do |f| %>
+    <div class="field">
+      <%= f.text_field :login_id, placeholder: "Login ID (User ID for users, email for admins)",
+                       value: params[:login_id], autofocus: true, autocomplete: "username" %>
+    </div>
+    <div class="field">
+      <%= f.password_field :password, placeholder: "Password", autocomplete: "current-password" %>
+    </div>
+    <div class="field">
+      <%= f.select :role, %w[Admin User], { prompt: "-- Select Role --", selected: params[:role] }, required: true %>
+    </div>
+    <%= f.submit "Login", class: "btn btn-green btn-block" %>
+  <% end %>
+
+  <p class="muted center">Only Admin can access management features</p>
+</div>

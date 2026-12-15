@@ -1,0 +1,5 @@
+<div class="card card-narrow card-green">
+  <h1 class="center">Mark Attendance</h1>
+  <%= render "form", attendance: @attendance %>
+  <p class="center"><%= link_to "Mark everyone for a date at once", bulk_attendances_path(date: @attendance.date) %></p>
+</div>

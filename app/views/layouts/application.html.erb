@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Attendance Management System" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application" %>
+  </head>
+
+  <body>
+    <% if logged_in? %>
+      <header class="topbar">
+        <span class="brand">Attendance Management System</span>
+        <nav>
+          <%= link_to "Dashboard", root_path %>
+          <% if admin? %>
+            <%= link_to "Users", users_path %>
+            <%= link_to "View Attendance", attendances_path %>
+            <%= link_to "Mark Attendance", new_attendance_path %>
+            <%= link_to "Mark All", bulk_attendances_path %>
+            <%= link_to "Reports", reports_path %>
+          <% end %>
+          <%= link_to "Settings", edit_password_path %>
+        </nav>
+        <span class="whoami">
+          <%= current_account.name %> (<%= admin? ? "Admin" : "User" %>)
+          <%= button_to "Logout", logout_path, method: :delete, class: "btn btn-light btn-sm", form_class: "inline" %>
+        </span>
+      </header>
+    <% end %>
+
+    <main class="<%= logged_in? ? 'page' : 'page-center' %>">
+      <% if notice %><p class="flash flash-notice"><%= notice %></p><% end %>
+      <% if alert %><p class="flash flash-alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

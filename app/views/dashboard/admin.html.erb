@@ -1,0 +1,22 @@
+<h1 class="center">Admin Dashboard</h1>
+
+<div class="actions center">
+  <%= link_to "Add User", new_user_path, class: "btn btn-blue" %>
+  <%= link_to "View Attendance", attendances_path, class: "btn btn-blue" %>
+  <%= link_to "Mark Attendance", new_attendance_path, class: "btn btn-blue" %>
+  <%= link_to "Generate Report", reports_path, class: "btn btn-blue" %>
+  <%= link_to "Settings", edit_password_path, class: "btn btn-blue" %>
+</div>
+
+<table class="table table-green">
+  <thead>
+    <tr><th>Metric</th><th>Value</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Total Users</td><td><%= @total_users %></td></tr>
+    <tr><td>Total Attendance Entries</td><td><%= @total_entries %></td></tr>
+    <tr><td>Users Present Today</td><td><%= @present_today %></td></tr>
+    <tr><td>Users Absent Today</td><td><%= @absent_today %></td></tr>
+    <tr><td>Not Yet Marked Today</td><td><%= @unmarked_today %></td></tr>
+  </tbody>
+</table>

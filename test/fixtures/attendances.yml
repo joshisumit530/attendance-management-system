@@ -1,0 +1,9 @@
+one:
+  user: one
+  date: 2026-01-05
+  status: Present
+
+two:
+  user: two
+  date: 2026-01-05
+  status: Absent

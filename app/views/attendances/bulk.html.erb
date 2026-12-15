@@ -1,0 +1,39 @@
+<h1 class="center">Mark Attendance for All Users</h1>
+
+<%= form_with url: bulk_attendances_path, method: :get, class: "inline-form center" do |f| %>
+  <%= f.label :date, "Date" %>
+  <%= f.date_field :date, value: @date, max: Date.current %>
+  <%= f.submit "Load", class: "btn btn-blue", name: nil %>
+<% end %>
+
+<%= form_with url: bulk_attendances_path, method: :post do |f| %>
+  <%= f.hidden_field :date, value: @date %>
+
+  <table class="table table-blue">
+    <thead>
+      <tr><th>User ID</th><th>Name</th><th>Present</th><th>Absent</th></tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <% current = @existing[user.id]&.status || "Present" %>
+        <tr>
+          <td><%= user.user_code %></td>
+          <td><%= user.name %></td>
+          <% Attendance::STATUSES.each do |status| %>
+            <td>
+              <%= radio_button_tag "statuses[#{user.id}]", status, current == status %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+      <% if @users.empty? %>
+        <tr><td colspan="4" class="center muted">Add users first.</td></tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <p class="center">
+    <%= f.submit "Save Attendance for #{@date.strftime('%d %b %Y')}", class: "btn btn-green" %>
+  </p>
+  <p class="muted center">Saving again for the same date updates existing records; it never creates duplicates.</p>
+<% end %>

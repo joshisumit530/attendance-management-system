@@ -1,0 +1,48 @@
+<div class="card card-wide card-blue">
+  <h1 class="center">Generate Attendance Report</h1>
+
+  <%= form_with url: reports_path, method: :get do |f| %>
+    <div class="field">
+      <%= f.label :start_date, "Start Date" %>
+      <%= f.date_field :start_date, value: @start_date %>
+    </div>
+    <div class="field">
+      <%= f.label :end_date, "End Date" %>
+      <%= f.date_field :end_date, value: @end_date %>
+    </div>
+    <div class="actions">
+      <%= f.submit "View Report", class: "btn btn-blue", name: nil %>
+      <%= link_to "Export CSV", reports_path(format: :csv, start_date: @start_date, end_date: @end_date), class: "btn btn-green" %>
+      <%= link_to "Export PDF", reports_path(format: :pdf, start_date: @start_date, end_date: @end_date), class: "btn btn-green" %>
+    </div>
+  <% end %>
+
+  <p class="muted center">
+    Report for <%= @start_date.strftime("%d %b %Y") %> to <%= @end_date.strftime("%d %b %Y") %>
+  </p>
+
+  <table class="table table-blue">
+    <thead>
+      <tr>
+        <th>User ID</th><th>Name</th><th>Role</th><th>Days Present</th>
+        <th>Days Absent</th><th>Attendance %</th><th>Last Attendance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @report.rows.each do |row| %>
+        <tr>
+          <td><%= row.user.user_code %></td>
+          <td><%= row.user.name %></td>
+          <td><%= row.user.role %></td>
+          <td><%= row.present %></td>
+          <td><%= row.absent %></td>
+          <td><%= row.percentage %>%</td>
+          <td><%= row.last_date ? row.last_date.strftime("%d-%b-%Y") : "-" %></td>
+        </tr>
+      <% end %>
+      <% if @report.rows.empty? %>
+        <tr><td colspan="7" class="center muted">No users yet.</td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

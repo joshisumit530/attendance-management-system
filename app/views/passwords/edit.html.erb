@@ -1,0 +1,20 @@
+<div class="card card-narrow card-green">
+  <h1 class="center">Settings</h1>
+  <h2 class="center">Change Password</h2>
+
+  <%= form_with url: password_path, method: :patch do |f| %>
+    <div class="field">
+      <%= f.label :current_password, "Current Password" %>
+      <%= f.password_field :current_password, autocomplete: "current-password" %>
+    </div>
+    <div class="field">
+      <%= f.label :password, "New Password (min 6 characters)" %>
+      <%= f.password_field :password, autocomplete: "new-password" %>
+    </div>
+    <div class="field">
+      <%= f.label :password_confirmation, "Confirm New Password" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    </div>
+    <%= f.submit "Update Password", class: "btn btn-green btn-block" %>
+  <% end %>
+</div>

@@ -1,0 +1,19 @@
+<%= form_with model: attendance do |f| %>
+  <%= render "shared/errors", record: attendance %>
+
+  <div class="field">
+    <%= f.label :date, "Select Date" %>
+    <%= f.date_field :date, max: Date.current %>
+  </div>
+  <div class="field">
+    <%= f.label :user_id, "Select User" %>
+    <%= f.collection_select :user_id, User.order(:name), :id, :label, prompt: "-- Choose User --" %>
+  </div>
+  <div class="field">
+    <%= f.label :status, "Attendance Status" %>
+    <%= f.select :status, Attendance::STATUSES %>
+  </div>
+
+  <%= f.submit attendance.new_record? ? "Submit Attendance" : "Update Attendance", class: "btn btn-green btn-block" %>
+  <p class="muted center">Note: duplicate entries for the same date and user are prevented.</p>
+<% end %>
